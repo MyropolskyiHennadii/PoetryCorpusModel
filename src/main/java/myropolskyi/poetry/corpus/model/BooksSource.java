@@ -20,13 +20,16 @@ public class BooksSource {
 
     @ManyToOne
     @JoinColumn(name = "id_author")
-    private Author idAuthor;
+    private Author author;
 
     @OneToMany(mappedBy = "bookSource")
     private List<Poem> poems;
 
     @OneToMany(mappedBy = "bookSource")
     private List<SubSentence> subSentences;
+
+    @OneToMany(mappedBy = "bookSource")
+    private List<PoemSentence> poemSentences;
 
     private String bookTitle;
 

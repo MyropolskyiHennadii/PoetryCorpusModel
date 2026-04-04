@@ -13,7 +13,7 @@ import lombok.*;
 public class GrammaticalLine {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_grammatical_analysis")
+    @Column(name = "id_grammatical_line")
     private Integer id;
 
     @OneToOne

@@ -13,7 +13,7 @@ import lombok.*;
 public class MetersGroup {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_meters")
+    @Column(name = "id_meters_group")
     private Integer id;
 
     private String meterName;

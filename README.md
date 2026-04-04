@@ -22,25 +22,24 @@
 ### Entity Relationships
 
 ```
-Author (1) ──────────< (N) BooksSource
-                              │
-                              ├──< (N) Poem
-                              │         │
-                              │         ├──< (N) MetricalLine
-                              │         │         ├──── (1) GrammaticalLine
-                              │         │         ├──── (1) Rhyme
-                              │         │         └──── (1) Strophe
-                              │         │
-                              │         └──< (N) SubSentence ──┐
-                              │                    │            │
-                              ├──< (N) SubSentence ┘            │
-                              │                                 │
-                              └──< (N) PoemSentence             │
-                                          │                     │
-                                          └──< (N) SubSentence ┘
-                                                     │
-                                                     ├──< (N) CoordinateSegment
-                                                     └──< (N) ExtractedRange
+Author (1) ──────────< (N) BooksSource (1) ──< (N) Poem
+                              │                   │
+                              ├──< (N) Poem...    ├──< (N) MetricalLine
+                              │                   │         ├──── (1) GrammaticalLine
+                              │                   │         ├──── (1) Rhyme
+                              │                   │         └──── (1) Strophe
+                              │                   │
+                              └──< (N) PoemSentence
+                                          │
+                  ┌───────────────────────────────────────────┐
+                  │           SubSentence                     │
+                  │  FK: id_book_source   → BooksSource       │
+                  │  FK: id_verse         → Poem              │
+                  │  FK: id_poem_sentence → PoemSentence      │
+                  │                                           │
+                  │  ├──< (N) CoordinateSegment               │
+                  │  └──< (N) ExtractedRange                  │
+                  └───────────────────────────────────────────┘
 
 MetersGroup (standalone, no FK relations)
 ```

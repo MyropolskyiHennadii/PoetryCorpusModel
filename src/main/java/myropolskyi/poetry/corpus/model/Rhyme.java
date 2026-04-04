@@ -13,7 +13,7 @@ import lombok.*;
 public class Rhyme {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_rhymes")
+    @Column(name = "id_rhyme")
     private Integer id;
 
     @OneToOne

@@ -14,12 +14,11 @@ import java.util.Map;
 @Getter
 @Setter
 @Entity
-@Table(name = "poem_sentences", schema = "russian_poetry_corpus", uniqueConstraints = {@UniqueConstraint(name = "id_poem_sentences_UNIQUE",
-        columnNames = {"id_poem_sentences"})})
+@Table(name = "poem_sentences", schema = "russian_poetry_corpus")
 public class PoemSentence {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_poem_sentences")
+    @Column(name = "id_poem_sentence")
     private Integer id;
 
     @ManyToOne

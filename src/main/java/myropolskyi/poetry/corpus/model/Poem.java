@@ -30,6 +30,9 @@ public class Poem {
     @OneToMany(mappedBy = "poem")
     private List<SubSentence> subSentences;
 
+    @OneToMany(mappedBy = "poem")
+    private List<PoemSentence> poemSentences;
+
     private String translateFrom;
 
     private String meterGroup;

@@ -13,7 +13,7 @@ import lombok.*;
 public class MetricalLine {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_metrical_lines")
+    @Column(name = "id_metrical_line")
     private Integer id;
 
     @ManyToOne
