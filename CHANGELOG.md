@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.1.0] - 04.04.2026
+## [1.1.0] - 13.04.2026
 
 ### Fixed — Naming inconsistencies in PK columns (singular convention)
 - `metrical_lines.id_metrical_lines` → `id_metrical_line`
