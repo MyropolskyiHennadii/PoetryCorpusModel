@@ -33,6 +33,9 @@ public class Poem {
     @OneToMany(mappedBy = "poem")
     private List<PoemSentence> poemSentences;
 
+    @OneToMany(mappedBy = "poem")
+    private List<Onomastic> onomastics;
+
     private String translateFrom;
 
     private String meterGroup;

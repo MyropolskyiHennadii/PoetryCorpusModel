@@ -18,6 +18,8 @@
 | SubSentence | `sub_sentences` | Sub-sentence (clause) within a poem sentence |
 | CoordinateSegment | `coordinate_segments` | Coordinate segment within a sub-sentence |
 | ExtractedRange | `extracted_ranges` | Character range extracted from a sub-sentence |
+| Onomastic | `onomastics` | Proper name occurrence in a poem (Brodsky, 2,958 rows) |
+| WordaccReference | `wordacc_reference` | Cultural/geographic/religious attribution of proper names (70 entries) |
 
 ### Key Columns (`metrical_lines`)
 
@@ -45,6 +47,11 @@ Author (1) ──────────< (N) BooksSource (1) ──< (N) Poem
                               │                   │         ├──── (1) Rhyme
                               │                   │         └──── (1) Strophe
                               │                   │
+                              │                   ├──< (N) Onomastic >──(N:1)── WordaccReference
+                              │                   │       (FK: id_verse, id_wordacc;
+                              │                   │        logical link to MetricalLine
+                              │                   │        via id_verse + row_key, no FK)
+                              │                   │
                               └──< (N) PoemSentence
                                           │
                   ┌───────────────────────────────────────────┐
@@ -59,6 +66,19 @@ Author (1) ──────────< (N) BooksSource (1) ──< (N) Poem
 
 MetersGroup (standalone, no FK relations)
 ```
+
+#### Onomastic ↔ line of a poem
+
+`onomastics` has no foreign key to `metrical_lines`. The line is found by a logical join on the poem and the line position:
+
+```sql
+SELECT o.wordform, o.wordtype, w.wordacc, ml.line
+FROM onomastics o
+JOIN metrical_lines ml ON ml.id_verse = o.id_verse AND ml.row_key = o.row_key
+LEFT JOIN wordacc_reference w ON w.id_wordacc = o.id_wordacc;
+```
+
+Note: when `itisname = 1`, `row_key` is often 1, meaning the title, not the first line of the poem body. To analyse names only within the poetic text, filter on `itisname = 0 AND itisepig = 0 AND itisdedc = 0`.
 
 ### Relationship Details
 
@@ -77,3 +97,5 @@ MetersGroup (standalone, no FK relations)
 | Poem | PoemSentence | One-to-Many | `id_verse` |
 | SubSentence | CoordinateSegment | One-to-Many | `id_sub_sentence` |
 | SubSentence | ExtractedRange | One-to-Many | `id_sub_sentence` |
+| Poem | Onomastic | One-to-Many | `id_verse` |
+| WordaccReference | Onomastic | One-to-Many | `id_wordacc` |
